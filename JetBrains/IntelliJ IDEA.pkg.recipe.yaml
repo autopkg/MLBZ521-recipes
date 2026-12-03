@@ -6,7 +6,7 @@ Description: |
   Based on:  com.github.bnpl.autopkg.download.intellijidea
 Identifier: com.github.mlbz521.pkg.IntelliJ-IDEA-Universal
 ParentRecipe: com.github.mlbz521.download.IntelliJ-IDEA-Universal
-MinimumVersion: "2.3"
+MinimumVersion: "2.9.0"
 Input:
   NAME: Intellij IDEA
   PKG_NAME: Intellij IDEA (Universal)
@@ -14,6 +14,9 @@ Process:
   - Processor: StopProcessingIf
     Arguments:
       predicate: '"%intel_version%" != "%arm_version%"'
+  - Processor: VariableSetter
+    Arguments:
+      version: "%arm_version%"
   - Processor: PkgRootCreator
     Arguments:
       pkgroot: "%RECIPE_CACHE_DIR%/pkgroot"
@@ -94,15 +97,15 @@ Process:
       pkg_request:
         id: com.jetbrains.intellij
         options: purge_ds_store
-        pkgname: '%NAME%-%arm_version%'
+        pkgname: '%NAME%-%version%'
         pkgroot: '%RECIPE_CACHE_DIR%/pkgroot'
         pkgtype: flat
         scripts: '%RECIPE_CACHE_DIR%/scripts'
-        version: '%arm_version%'
+        version: '%version%'
   - Processor: com.github.mlbz521.SharedProcessors/RenamePath
     Arguments:
-      source_path: '%RECIPE_CACHE_DIR%/%NAME%-%arm_version%.pkg'
-      new_name: '%RECIPE_CACHE_DIR%/%PKG_NAME%-%arm_version%.pkg'
+      source_path: '%RECIPE_CACHE_DIR%/%NAME%-%version%.pkg'
+      new_name: '%RECIPE_CACHE_DIR%/%PKG_NAME%-%version%.pkg'
   - Processor: PathDeleter
     Arguments:
       path_list: 

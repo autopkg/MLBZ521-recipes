@@ -26,10 +26,9 @@
 import os
 import sys
 
-from pkg_resources import parse_version
 from urllib.parse import quote
 
-from autopkglib import ProcessorError, URLDownloader
+from autopkglib import ProcessorError, URLDownloader, APLooseVersion
 
 sys.path.insert(0, 
 	f"{os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}/Shared Processors")
@@ -154,7 +153,7 @@ class OfflineApps(URLDownloader):
 		"version": {
 			"description": (
 				"The highest version found according to "
-				"pkg_resources.parse_version logic."
+				"autopkglib.APLooseVersion logic."
 			)
 		},
 		"found_major_version": {
@@ -249,7 +248,7 @@ class OfflineApps(URLDownloader):
 	def get_latest_version(self, found_items, major_version_like, version_separator):
 		"""Determines the highest version number of the provided strings."""
 
-		latest_version = ""
+		latest_version = "0"
 		latest_version_location = ""
 
 		# Loop through the found items
@@ -267,7 +266,7 @@ class OfflineApps(URLDownloader):
 				self.output("Does not match major_version", verbose_level=2)
 				continue
 
-			if parse_version(item_version) > parse_version(latest_version):
+			if APLooseVersion(item_version) > APLooseVersion(latest_version):
 				latest_version = item_version
 				latest_version_location = item
 

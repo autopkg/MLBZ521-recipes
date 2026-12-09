@@ -23,7 +23,7 @@
 			<key>Arguments</key>
 			<dict>
 				<key>warning_message</key>
-				<string>Consider switching to Zoom recipes in the hansen-m-recipes repo. This recipe is deprecated and will be removed in the future.</string>
+				<string>This download recipe is being deprecated to reduce duplication, however, my Zoom-ForIT.pkg recipe will remain and point to the Zoom download recipe in the hansen-m-recipes repo. This recipe will be removed in the future.</string>
 			</dict>
 		</dict>
 		<dict>

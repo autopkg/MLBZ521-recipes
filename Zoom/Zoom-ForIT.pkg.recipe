@@ -5,7 +5,7 @@
 	<key>Description</key>
 	<string>Downloads the latest version of Zoom for IT Admins and builds a package.
 
-Configure Zoom for your organization with the CONFIG_PLIST Key.  Available settings can be found here:  
+Configure Zoom for your organization with the CONFIG_PLIST Key.  Available settings can be found here:
 https://support.zoom.us/hc/en-us/articles/115001799006-Mass-Deployment-with-Preconfigured-Settings-for-Mac</string>
 	<key>Identifier</key>
 	<string>com.github.mlbz521.pkg.ZoomUS-ForIT</string>
@@ -55,7 +55,7 @@ https://support.zoom.us/hc/en-us/articles/115001799006-Mass-Deployment-with-Prec
 	<key>MinimumVersion</key>
 	<string>1.1</string>
 	<key>ParentRecipe</key>
-	<string>com.github.mlbz521.download.ZoomUS-ForIT</string>
+	<string>com.github.hansen-m.download.zoomus</string>
 	<key>Process</key>
 	<array>
 		<dict>
@@ -79,7 +79,7 @@ https://support.zoom.us/hc/en-us/articles/115001799006-Mass-Deployment-with-Prec
 				<key>destination_path</key>
 				<string>%RECIPE_CACHE_DIR%/payload</string>
 			</dict>
-		</dict>            
+		</dict>
 		<dict>
 			<key>Arguments</key>
 			<dict>

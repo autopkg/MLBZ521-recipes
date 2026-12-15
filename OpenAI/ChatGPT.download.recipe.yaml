@@ -1,0 +1,47 @@
+Description: Downloads both the ARM and Intel builds for latest ChatGPT disk image.
+Identifier: com.github.mlbz521.download.ChatGPT-Universal
+MinimumVersion: "2.3"
+Input:
+  NAME: ChatGPT
+  APP_NAME: ChatGPT.app
+  ARM_URL: https://persistent.oaistatic.com/codex-app-prod/Codex.dmg
+  INTEL_URL: https://persistent.oaistatic.com/codex-app-prod/Codex-latest-x64.dmg
+Process:
+
+  - Processor: URLDownloader
+    Arguments:
+      # filename: "%NAME% (ARM).dmg"
+      prefetch_filename: True
+      url: "%ARM_URL%"
+
+  - Processor: URLDownloader
+    Arguments:
+      # filename: "%NAME% (Intel).dmg"
+      prefetch_filename: True
+      url: "%INTEL_URL%"
+
+  - Processor: EndOfCheckPhase
+
+  - Processor: PlistReader
+    Arguments:
+      info_path: "%RECIPE_CACHE_DIR%/downloads/Codex.dmg/%APP_NAME%"
+      plist_keys:
+        CFBundleShortVersionString: arm_version
+        LSMinimumSystemVersion: arm_min_os_vers
+
+  - Processor: PlistReader
+    Arguments:
+      info_path: "%RECIPE_CACHE_DIR%/downloads/Codex-latest-x64.dmg/%APP_NAME%"
+      plist_keys:
+        CFBundleShortVersionString: intel_version
+        LSMinimumSystemVersion: intel_min_os_vers
+
+  - Processor: CodeSignatureVerifier
+    Arguments:
+      input_path: "%RECIPE_CACHE_DIR%/downloads/Codex.dmg/%APP_NAME%"
+      requirement: identifier "com.openai.codex" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "2DC432GLL2"
+
+  - Processor: CodeSignatureVerifier
+    Arguments:
+      input_path: "%RECIPE_CACHE_DIR%/downloads/Codex-latest-x64.dmg/%APP_NAME%"
+      requirement: identifier "com.openai.codex" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "2DC432GLL2"

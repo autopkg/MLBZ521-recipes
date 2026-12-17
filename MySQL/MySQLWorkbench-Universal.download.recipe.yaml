@@ -12,6 +12,9 @@ Input:
   INTEL_ARCHITECTURE: x86_64
   SEARCH_URL: https://dev.mysql.com/downloads/workbench/?tpl=files&os=33
 Process:
+  - Processor: DeprecationWarning
+    Arguments:
+      warning_message: Deprecating this recipe as Oracle no longer creates an Intel installer.
   - Processor: URLTextSearcher
     Arguments:
       url: "%SEARCH_URL%"

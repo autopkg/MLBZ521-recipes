@@ -10,6 +10,9 @@ Input:
   NAME: MySQL Workbench
   PKG_NAME: MySQL Workbench (Universal)
 Process:
+- Processor: DeprecationWarning
+  Arguments:
+    warning_message: Deprecating this recipe as Oracle no longer creates an Intel installer.
 - Processor: AppDmgVersioner
   Arguments:
     dmg_path: '%arm_path%'

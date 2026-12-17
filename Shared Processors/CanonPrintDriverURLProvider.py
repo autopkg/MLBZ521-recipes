@@ -20,9 +20,7 @@ import re
 import sys
 import time
 
-from pkg_resources import parse_version
-
-from autopkglib import ProcessorError, URLGetter
+from autopkglib import ProcessorError, URLGetter, APLooseVersion
 
 if not os.path.exists("/Library/AutoPkg/Selenium"):
     raise ProcessorError("Selenium is required for this recipe!  "
@@ -335,7 +333,7 @@ class CanonPrintDriverURLProvider(URLGetter):
                         # Parse the links by versioning information, build a dictionary of the
                         # versions, and determine the latest
                         download_version_urls_dict = {
-                            parse_version(os.path.basename(url)): url for url in download_version_urls}
+                            APLooseVersion(os.path.basename(url)): url for url in download_version_urls}
 
                     except:
                         raise ProcessorError(
@@ -355,7 +353,7 @@ class CanonPrintDriverURLProvider(URLGetter):
                     # Parse the links by versioning information, build a dictionary of the
                     # versions, and determine the latest
                     download_version_urls_dict = {
-                        parse_version(link.text): link.get_attribute("href") for link in links }
+                        APLooseVersion(link.text): link.get_attribute("href") for link in links }
 
         try:
             download_url = download_version_urls_dict.get(

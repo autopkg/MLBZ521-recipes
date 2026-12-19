@@ -286,7 +286,7 @@ Numerous input variable are available to support as many types of scenarios as I
 
 The output variables are:
   * version
-    * description:  The highest version found according to pkg_resources.parse_version logic
+    * description:  The highest version found according to autopkglib.APLooseVersion logic
   * found_major_version
     * description:  The "major version" of the version string found
   * cached_path
